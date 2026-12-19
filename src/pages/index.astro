@@ -27,7 +27,7 @@ const accepted: Publication[] = [
 ];
 
 // Work entries with an author list are papers: they move to Publications, as a
-// row linking to their write-up; the rest stay under Projects.
+// row linking to their write-up; the rest stay under Blogs.
 const publications: Publication[] = [
   ...accepted,
   ...work
@@ -79,8 +79,8 @@ const teaching = [
     </div>
   </section>
 
-  <section id="projects" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 3">
-    <Heading>Projects</Heading>
+  <section id="blogs" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 3">
+    <Heading>Blogs</Heading>
     {
       projects.length > 0 ? (
         <div class="mt-8 sm:mt-10">
@@ -88,7 +88,7 @@ const teaching = [
         </div>
       ) : (
         <div class="mt-6">
-          <Placeholder label="projects" />
+          <Placeholder label="blog posts" />
         </div>
       )
     }

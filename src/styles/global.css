@@ -238,7 +238,7 @@ button.contact-icon:hover,
   border-top: 1px solid var(--rule);
 }
 
-/* ---- Projects: a compact ruled list, one entry per row ----
+/* ---- Blogs: a compact ruled list, one entry per row ----
    The figure sits in a small white frame of one fixed shape, shown whole inside
    it, so every row has the same rhythm whatever the figure's proportions. */
 .work-list {
@@ -293,11 +293,11 @@ button.contact-icon:hover,
 
 .work-title {
   margin-top: 0.35rem;
-  max-width: 36em;
   font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   font-weight: 700;
   line-height: 1.4;
-  text-wrap: balance;
+  /* Full row width; only keeps a single word from ending up alone on the last line. */
+  text-wrap: pretty;
 }
 
 .work-title a {
