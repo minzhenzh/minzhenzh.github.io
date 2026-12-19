@@ -1,9 +1,9 @@
 ---
-// Publications on the home page: the same ruled rows as Blogs (WorkList): the
-// paper's overview figure on the left in a white 3:2 frame (shown whole, never
-// cropped), then venue and status, the title (never a link), authors, and, for
-// a paper that has a page of its own, a link to its write-up. Only that paper's
-// figure is a link. On phones the figure sits above the text.
+// Publications on the home page: ruled rows like Blogs (WorkList), but with a
+// larger, wider frame, since paper overview figures are wide: the figure on the
+// left in a white 2:1 frame (shown whole, never cropped), then venue and status,
+// the title, and authors. Nothing in a row is a link. On phones the figure sits
+// above the text. Layout is in global.css (.pub-list, .work-*).
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import AuthorList from './AuthorList.astro';
@@ -17,8 +17,6 @@ export interface Publication {
   // The paper's overview figure.
   image: ImageMetadata;
   imageAlt: string;
-  // The paper's page on this site, if it has one.
-  writeup?: string;
 }
 
 interface Props {
@@ -26,35 +24,27 @@ interface Props {
 }
 ---
 
-<ul class="work-list">
+<ul class="work-list pub-list">
   {
-    Astro.props.publications.map(({ title, authors, venue, year, image, imageAlt, writeup }) => {
-      const figure = <Image src={image} alt={imageAlt} widths={[320, 640, 960]} sizes="(min-width: 768px) 192px, 288px" class="figure" />;
-      return (
-        <li class="work-row">
-          {writeup ? (
-            <a href={writeup} class="work-frame" tabindex="-1">
-              {figure}
-            </a>
-          ) : (
-            <div class="work-frame">{figure}</div>
-          )}
-          <div class="min-w-0">
-            <p class="text-[13px] text-muted">
-              {year} · {venue}
-            </p>
-            <h3 class="work-title">{title}</h3>
-            <AuthorList authors={authors} class="mt-2 text-[13.5px] leading-relaxed" />
-            {writeup && (
-              <p class="mt-2 text-[13px]">
-                <a href={writeup} class="prose-link text-fg">
-                  Write-up
-                </a>
-              </p>
-            )}
-          </div>
-        </li>
-      );
-    })
+    Astro.props.publications.map(({ title, authors, venue, year, image, imageAlt }) => (
+      <li class="work-row">
+        <div class="work-frame">
+          <Image
+            src={image}
+            alt={imageAlt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 384px, (min-width: 768px) 288px, 100vw"
+            class="figure"
+          />
+        </div>
+        <div class="min-w-0">
+          <p class="text-[13px] text-muted">
+            {year} · {venue}
+          </p>
+          <h3 class="work-title">{title}</h3>
+          <AuthorList authors={authors} class="mt-2 text-[13.5px] leading-relaxed" />
+        </div>
+      </li>
+    ))
   }
 </ul>

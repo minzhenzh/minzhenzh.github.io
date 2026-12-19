@@ -276,7 +276,7 @@ button.contact-icon:hover,
   object-fit: contain;
 }
 
-/* Only a frame that opens a page darkens (a publication without a page has none). */
+/* Only a frame that opens a page darkens (publication frames are not links). */
 .work-row:hover a.work-frame,
 .work-row:focus-within a.work-frame {
   border-color: color-mix(in srgb, var(--fg) 40%, transparent);
@@ -302,6 +302,30 @@ button.contact-icon:hover,
 .work-row:hover .work-title a,
 .work-title a:focus-visible {
   text-decoration-color: currentColor;
+}
+
+/* Publications: paper overview figures are wide, so their frame is wider and
+   larger than a blog row's: full width on phones, 18rem then 24rem beside the
+   text on wider screens. */
+.pub-list .work-frame {
+  aspect-ratio: 2 / 1;
+}
+
+.pub-list .work-row > .work-frame {
+  max-width: none;
+}
+
+@media (min-width: 48rem) {
+  .pub-list .work-row {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .pub-list .work-row {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
 }
 
 /* ---- Teaching: a typed list with dot leaders ---- */
