@@ -1,6 +1,6 @@
 ---
-// Research & Projects on the home page: one ruled row per entry, figure on the
-// left in a white frame of a fixed shape (the figure is shown whole inside it,
+// Projects on the home page: one compact ruled row per entry, a small figure on
+// the left in a white frame of a fixed shape (the figure is shown whole inside it,
 // at its own aspect ratio), and the title, authors, summary and links beside
 // it. On phones the figure sits above the text. Layout is in global.css (.work-*).
 import type { CollectionEntry } from 'astro:content';
@@ -46,7 +46,7 @@ const rows = await Promise.all(
                 data-hover-video
               />
             ) : (
-              <Image src={image} alt={imageAlt} widths={[320, 640, 960]} sizes="(min-width: 768px) 288px, 100vw" class="figure" />
+              <Image src={image} alt={imageAlt} widths={[320, 640, 960]} sizes="(min-width: 768px) 192px, 288px" class="figure" />
             )}
           </a>
           <div class="min-w-0">
@@ -57,9 +57,9 @@ const rows = await Promise.all(
               <a href={href}>{title}</a>
             </h3>
             {authors && <AuthorList authors={authors} class="mt-2 text-[13.5px] leading-relaxed" />}
-            {summary && <p class="mt-3 max-w-text font-serif text-[16px] leading-[1.6] text-fg/80">{summary}</p>}
+            {summary && <p class="mt-2 max-w-text font-serif text-[15px] leading-[1.55] text-fg/80">{summary}</p>}
             {Object.keys(links).length > 0 && (
-              <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
+              <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
                 <LinkRow links={links} />
               </p>
             )}

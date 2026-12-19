@@ -1,0 +1,41 @@
+---
+// Publications on the home page: a ruled, text-only list, one paper per row:
+// venue and status, the title (never a link), authors, and, for a paper that has
+// a page of its own, a link to its write-up. Layout is in global.css (.pub-*).
+import AuthorList from './AuthorList.astro';
+
+export interface Publication {
+  title: string;
+  authors: string[];
+  // Venue and status, e.g. "Accepted at SANER 2027 · RENE track".
+  venue: string;
+  year: number;
+  // The paper's page on this site, if it has one.
+  writeup?: string;
+}
+
+interface Props {
+  publications: Publication[];
+}
+---
+
+<ul class="pub-list">
+  {
+    Astro.props.publications.map(({ title, authors, venue, year, writeup }) => (
+      <li class="pub-row">
+        <p class="text-[13px] text-muted">
+          {year} · {venue}
+        </p>
+        <h3 class="work-title">{title}</h3>
+        <AuthorList authors={authors} class="mt-2 text-[13.5px] leading-relaxed" />
+        {writeup && (
+          <p class="mt-3 text-[13px]">
+            <a href={writeup} class="prose-link text-fg">
+              Write-up
+            </a>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>

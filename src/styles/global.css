@@ -228,25 +228,44 @@ button.contact-icon:hover,
   }
 }
 
-/* ---- Research & Projects: a ruled list, one entry per row ----
-   The figure sits in a white frame of one fixed shape, shown whole inside it,
-   so every row has the same rhythm whatever the figure's proportions. */
+/* ---- Publications: a ruled, text-only list, one paper per row ---- */
+.pub-list {
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-row {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---- Projects: a compact ruled list, one entry per row ----
+   The figure sits in a small white frame of one fixed shape, shown whole inside
+   it, so every row has the same rhythm whatever the figure's proportions. */
 .work-list {
   border-bottom: 1px solid var(--rule);
 }
 
 .work-row {
   display: grid;
-  gap: 1.25rem;
-  padding-block: 2rem;
+  gap: 1rem;
+  padding-block: 1.5rem;
   border-top: 1px solid var(--rule);
+}
+
+/* On phones the figure sits above the text, at a modest width. */
+.work-row > .work-frame {
+  max-width: 18rem;
 }
 
 @media (min-width: 48rem) {
   .work-row {
-    grid-template-columns: 18rem minmax(0, 1fr);
-    gap: 2.75rem;
-    padding-block: 2.5rem;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 1.75rem;
+  }
+
+  .work-row > .work-frame {
+    max-width: none;
   }
 }
 
@@ -254,7 +273,7 @@ button.contact-icon:hover,
   display: grid;
   place-items: center;
   aspect-ratio: 3 / 2;
-  padding: 0.6rem;
+  padding: 0.45rem;
   border: 1px solid var(--rule);
   background: var(--figure-bg);
   transition: border-color 200ms;

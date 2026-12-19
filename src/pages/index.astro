@@ -3,10 +3,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Contacts from '../components/Contacts.astro';
 import Heading from '../components/Heading.astro';
 import Placeholder from '../components/Placeholder.astro';
+import PublicationList, { type Publication } from '../components/PublicationList.astro';
 import WorkList from '../components/WorkList.astro';
 import { getWork } from '../lib/content';
 
 const work = await getWork();
+
+// Accepted papers without a page of their own: title, authors and venue only,
+// nothing clickable until the camera-ready PDF can be linked. Newest first.
+const accepted: Publication[] = [
+  {
+    title: 'New Systems, Familiar Problems? An Empirical Study of Performance Bugs in AI Agent Systems',
+    authors: ['Minzhen Zhang', 'TODO: co-authors'],
+    venue: 'Accepted at SANER 2027 · AI4SE track',
+    year: 2027,
+  },
+  {
+    title: 'Are Hidden States Worth It? Revisiting Line-Level Hallucination Detection in Code LLMs',
+    authors: ['TODO: Changhe (full name)', 'Minzhen Zhang', 'TODO: co-authors'],
+    venue: 'Accepted at SANER 2027 · RENE track',
+    year: 2027,
+  },
+];
+
+// Work entries with an author list are papers: they move to Publications, as a
+// row linking to their write-up; the rest stay under Projects.
+const publications: Publication[] = [
+  ...accepted,
+  ...work
+    .filter((entry) => entry.data.authors)
+    .map(({ id, data }) => ({
+      title: data.title,
+      authors: data.authors!,
+      venue: data.label,
+      year: data.year,
+      writeup: `/work/${id}/`,
+    })),
+].sort((a, b) => b.year - a.year);
+const projects = work.filter((entry) => !entry.data.authors);
 
 // Teaching assistantships, newest first.
 const teaching = [
@@ -38,22 +72,29 @@ const teaching = [
   </ul>
   */}
 
-  <section id="research" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 2">
-    <Heading>Research &amp; Projects</Heading>
+  <section id="publications" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 2">
+    <Heading>Publications</Heading>
+    <div class="mt-8 sm:mt-10">
+      <PublicationList publications={publications} />
+    </div>
+  </section>
+
+  <section id="projects" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 3">
+    <Heading>Projects</Heading>
     {
-      work.length > 0 ? (
+      projects.length > 0 ? (
         <div class="mt-8 sm:mt-10">
-          <WorkList entries={work} />
+          <WorkList entries={projects} />
         </div>
       ) : (
         <div class="mt-6">
-          <Placeholder label="papers and projects" />
+          <Placeholder label="projects" />
         </div>
       )
     }
   </section>
 
-  <section id="teaching" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 3">
+  <section id="teaching" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 4">
     <Heading>Teaching</Heading>
     <p class="mt-2.5 text-[13.5px] text-muted">Teaching assistant, University of Guelph</p>
     <ul class="mt-6 max-w-[62em] space-y-2.5 text-[15px] lg:text-[17px]">

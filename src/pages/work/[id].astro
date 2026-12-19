@@ -26,8 +26,9 @@ const Brief = brief && (await render(brief)).Content;
 
 <BaseLayout title={title} description={summary}>
   <article class="mx-auto max-w-text">
-    <a href="/#research" class="reveal text-[13px] text-muted transition-colors hover:text-fg" style="--reveal: 1">
-      ← Research &amp; Projects
+    {/* Papers are listed under Publications on the home page, the rest under Projects. */}
+    <a href={authors ? '/#publications' : '/#projects'} class="reveal text-[13px] text-muted transition-colors hover:text-fg" style="--reveal: 1">
+      ← {authors ? 'Publications' : 'Projects'}
     </a>
 
     <header class="reveal mt-10" style="--reveal: 1">
