@@ -6,23 +6,32 @@ import Placeholder from '../components/Placeholder.astro';
 import PublicationList, { type Publication } from '../components/PublicationList.astro';
 import WorkList from '../components/WorkList.astro';
 import { getWork } from '../lib/content';
+import hiddenStatesOverview from '../assets/publications/saner27-hidden-states.png';
+import performanceBugsOverview from '../assets/publications/saner27-performance-bugs.png';
 
 const work = await getWork();
 
-// Accepted papers without a page of their own: title, authors and venue only,
-// nothing clickable until the camera-ready PDF can be linked. Newest first.
+// Accepted papers without a page of their own: overview figure (Fig. 1, cut from
+// the accepted PDF at 300 dpi), title, authors and venue; nothing clickable until
+// the camera-ready PDF can be linked. Newest first.
 const accepted: Publication[] = [
   {
     title: 'New Systems, Familiar Problems? An Empirical Study of Performance Bugs in AI Agent Systems',
     authors: ['Minzhen Zhang', 'Yirui Gong', 'Haonan Zhang', 'Changhe Zhao', 'Lizhi Liao'],
     venue: 'Accepted at SANER 2027 · Agentic AI4SE track',
     year: 2027,
+    image: performanceBugsOverview,
+    imageAlt:
+      'Study overview: data collection from 500 repositories down to 341 candidate issues in 147 repositories, manual classification into 298 performance bugs (118 with a confirmed fix), then manual annotation of symptoms (RQ1), root causes, layers and agent specificity (RQ2), and fixes (RQ3).',
   },
   {
     title: 'Are Hidden States Worth It? Revisiting Line-Level Hallucination Detection in Code LLMs',
     authors: ['Changhe Zhao', 'Minzhen Zhang', 'Lizhi Liao'],
     venue: 'Accepted at SANER 2027 · RENE track',
     year: 2027,
+    image: hiddenStatesOverview,
+    imageAlt:
+      'Study overview: the original pipeline (code LLM, line labels, token features TP, AW and HS, data split, detector ranked by PR-AUC) reproduced in RQ1, with RQ2 to RQ5 each changing one stage: the split, the scope, the probability input and the hidden-state source model.',
   },
 ];
 
@@ -37,6 +46,8 @@ const publications: Publication[] = [
       authors: data.authors!,
       venue: data.label,
       year: data.year,
+      image: data.image,
+      imageAlt: data.imageAlt,
       writeup: `/work/${id}/`,
     })),
 ].sort((a, b) => b.year - a.year);

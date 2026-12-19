@@ -228,17 +228,7 @@ button.contact-icon:hover,
   }
 }
 
-/* ---- Publications: a ruled, text-only list, one paper per row ---- */
-.pub-list {
-  border-bottom: 1px solid var(--rule);
-}
-
-.pub-row {
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--rule);
-}
-
-/* ---- Blogs: a compact ruled list, one entry per row ----
+/* ---- Publications and Blogs: a compact ruled list, one entry per row ----
    The figure sits in a small white frame of one fixed shape, shown whole inside
    it, so every row has the same rhythm whatever the figure's proportions. */
 .work-list {
@@ -286,8 +276,9 @@ button.contact-icon:hover,
   object-fit: contain;
 }
 
-.work-row:hover .work-frame,
-.work-row:focus-within .work-frame {
+/* Only a frame that opens a page darkens (a publication without a page has none). */
+.work-row:hover a.work-frame,
+.work-row:focus-within a.work-frame {
   border-color: color-mix(in srgb, var(--fg) 40%, transparent);
 }
 
