@@ -36,8 +36,8 @@ const accepted: Publication[] = [
 ];
 
 // Work entries with an author list are papers: they move to Publications (with
-// nothing clickable) and stay out of Blogs. Papers still under review are listed
-// apart, under their own small heading, so no one takes them for published.
+// nothing clickable) and stay out of Blogs. A paper under review is listed with
+// the rest; its label ("Under review at …") says so.
 const papers = work.filter((entry) => entry.data.authors);
 const toPublication = ({ data }: (typeof papers)[number]): Publication => ({
   title: data.title,
@@ -47,10 +47,7 @@ const toPublication = ({ data }: (typeof papers)[number]): Publication => ({
   image: data.image,
   imageAlt: data.imageAlt,
 });
-const publications = [...accepted, ...papers.filter((entry) => !entry.data.underReview).map(toPublication)].sort(
-  (a, b) => b.year - a.year,
-);
-const underReview = papers.filter((entry) => entry.data.underReview).map(toPublication);
+const publications = [...accepted, ...papers.map(toPublication)].sort((a, b) => b.year - a.year);
 const projects = work.filter((entry) => !entry.data.authors);
 
 // Teaching assistantships, newest first.
@@ -88,16 +85,6 @@ const teaching = [
     <div class="mt-8 sm:mt-10">
       <PublicationList publications={publications} />
     </div>
-    {
-      underReview.length > 0 && (
-        <>
-          <h3 class="mt-14 text-[15px] font-bold lg:text-[17px]">Under review</h3>
-          <div class="mt-5">
-            <PublicationList publications={underReview} />
-          </div>
-        </>
-      )
-    }
   </section>
 
   <section id="blogs" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 3">
