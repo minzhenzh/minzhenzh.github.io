@@ -9,7 +9,7 @@ const SELF = 'Minzhen Zhang';
 const { authors, class: className } = Astro.props;
 ---
 
-<p class:list={['leading-snug text-muted', className]}>
+<p class:list={['text-muted', className]}>
   {
     authors.map((name, i) => (
       <>

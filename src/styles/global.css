@@ -16,6 +16,8 @@
   --accent: #c23a25;
   /* Behind figures; they are drawn on white, like prints pasted into the book. */
   --figure-bg: #ffffff;
+  /* Tones down write-up figures and videos (.prose) in dark mode. Overview
+     figures (home page rows, the top of a work page) keep full brightness. */
   --figure-filter: none;
 
   color-scheme: light;
@@ -43,11 +45,6 @@
   --figure-filter: brightness(0.88);
 
   color-scheme: dark;
-}
-
-/* Figures are usually light; tone them down on a dark page. */
-.figure {
-  filter: var(--figure-filter);
 }
 
 /* Theme toggle names the mode you'd switch to: "Dark" in light, "Light" in dark. */
@@ -229,8 +226,9 @@ button.contact-icon:hover,
 }
 
 /* ---- Publications and Blogs: a compact ruled list, one entry per row ----
-   The figure sits in a small white frame of one fixed shape, shown whole inside
-   it, so every row has the same rhythm whatever the figure's proportions. */
+   The figure sits in a white frame of one fixed shape, shown whole inside it, so
+   every row has the same rhythm whatever the figure's proportions. Blog frames
+   are small; Publications widens them below (.pub-list). */
 .work-list {
   border-bottom: 1px solid var(--rule);
 }
@@ -523,6 +521,10 @@ button.contact-icon:hover,
   padding: 1rem;
   background: var(--figure-bg);
   filter: var(--figure-filter);
+}
+
+.figure-zoom img.is-overview {
+  filter: none;
 }
 
 /* An *emphasized* line right after a figure, in the same paragraph, is its caption. */

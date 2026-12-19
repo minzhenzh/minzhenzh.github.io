@@ -48,10 +48,10 @@ const toPublication = ({ data }: (typeof papers)[number]): Publication => ({
   imageAlt: data.imageAlt,
 });
 const publications = [...accepted, ...papers.map(toPublication)].sort((a, b) => b.year - a.year);
-const projects = work.filter((entry) => !entry.data.authors);
+const blogs = work.filter((entry) => !entry.data.authors);
 
-// Teaching assistantships, newest first.
-const teaching = [
+// Teaching assistantships, newest first. `ongoing: true` adds an accent "ongoing".
+const teaching: { code: string; course: string; term: string; ongoing?: boolean }[] = [
   { code: 'CIS*3530', course: 'Database Systems & Concepts', term: 'Fall 2026' },
   { code: 'CIS*3490', course: 'The Analysis and Design of Computer Algorithms', term: 'Winter 2026' },
   { code: 'CIS*3190', course: 'Software for Legacy Systems', term: 'Winter 2026' },
@@ -90,9 +90,9 @@ const teaching = [
   <section id="blogs" class="reveal scroll-mt-8 pt-24 sm:pt-32" style="--reveal: 3">
     <Heading>Blogs</Heading>
     {
-      projects.length > 0 ? (
+      blogs.length > 0 ? (
         <div class="mt-8 sm:mt-10">
-          <WorkList entries={projects} />
+          <WorkList entries={blogs} />
         </div>
       ) : (
         <div class="mt-6">

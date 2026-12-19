@@ -3,11 +3,6 @@
 // email addresses on hover, keyboard focus, or tap. A profile without an href
 // shows greyed out and unlinked until there is something to link to.
 
-interface Props {
-  class?: string;
-  style?: string;
-}
-
 const emails = ['mzhang26@uoguelph.ca', 'minzhenzh@gmail.com'];
 
 const profiles: { label: string; href?: string; icon: Exclude<keyof typeof icons, 'mail'> }[] = [
@@ -29,13 +24,10 @@ const icons = {
     fill: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.913 1.637-1.84 3.37-1.84 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
   },
 } as const;
-
-
-const { class: className, style } = Astro.props;
 ---
 
 {/* relative z-10: the .reveal animation makes later sections stack above, so lift the row for the panel. */}
-<ul class:list={['relative z-10 flex flex-wrap items-center gap-x-5 gap-y-3', className]} style={style}>
+<ul class="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-3">
   <li class="email-menu relative" data-email-menu>
     <button type="button" class="contact-icon" aria-label="Email" aria-expanded="false" aria-controls="email-panel" title="Email">
       <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

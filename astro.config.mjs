@@ -6,8 +6,8 @@ export default defineConfig({
   site: 'https://minzhenzh.github.io',
   // Old standalone pages, now sections of the home page.
   redirects: {
-    '/research': '/#research',
-    '/projects': '/#research',
+    '/research': '/#publications',
+    '/projects': '/#blogs',
     '/cv': '/',
   },
   vite: {

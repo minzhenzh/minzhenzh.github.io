@@ -1,9 +1,9 @@
 ---
 interface Props {
-  links: Partial<Record<'paper' | 'code' | 'demo' | 'video', string>>;
+  links: Partial<Record<'paper' | 'code' | 'demo', string>>;
 }
 
-const labels = { paper: 'Paper', code: 'Code', demo: 'Play the demo ↗', video: 'Video' } as const;
+const labels = { paper: 'Paper', code: 'Code', demo: 'Play the demo ↗' } as const;
 const entries = (Object.keys(labels) as (keyof typeof labels)[])
   .filter((key) => Astro.props.links[key])
   .map((key) => ({ key, label: labels[key], href: Astro.props.links[key]! }));

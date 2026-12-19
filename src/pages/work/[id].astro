@@ -70,7 +70,7 @@ const Brief = brief && (await render(brief)).Content;
     {
       !video && (
         <div class="reveal mt-10" style="--reveal: 3">
-          <Image src={image} alt={imageAlt} widths={[800, 1600]} sizes="(min-width: 720px) 640px, 100vw" class="figure w-full border border-rule bg-figure p-3" />
+          <Image src={image} alt={imageAlt} widths={[800, 1600]} sizes="(min-width: 720px) 640px, 100vw" class="w-full border border-rule bg-figure p-3" data-overview />
         </div>
       )
     }
@@ -95,6 +95,7 @@ const Brief = brief && (await render(brief)).Content;
       // Markdown figures are served at full size; the overview's src is too.
       zoomed.src = img.src;
       zoomed.alt = img.alt;
+      zoomed.classList.toggle('is-overview', img.hasAttribute('data-overview'));
       dialog.showModal();
     };
     img.classList.add('zoomable');

@@ -2,19 +2,20 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Papers and projects, shown together in the home page's project list. Each
-// entry also gets a page at /work/<id>/ rendered from its Markdown body. Put the
-// overview figure (and any figures the body uses) next to the .md file.
+// Papers and blog posts. On the home page, entries with `authors` are listed
+// under Publications and the rest under Blogs. Each entry also gets a page at
+// /work/<id>/ rendered from its Markdown body. Put the overview figure (and any
+// figures the body uses) next to the .md file.
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      // Papers: author list in order, shown under the title.
+      // Papers: author list in order. Having one makes the entry a publication.
       authors: z.array(z.string()).optional(),
       // One-sentence summary: the project page's lede and meta description.
       summary: z.string().optional(),
-      // Short label under the title, e.g. a venue, "Under review", or "Project".
+      // Short label above the title, e.g. "Blog · WebGL" or "Under review at ACM TOSEM".
       label: z.string(),
       year: z.number().int(),
       // Optional, only for ordering: newer entries come first within the same year.
@@ -30,13 +31,12 @@ const work = defineCollection({
           paper: z.url().optional(),
           code: z.url().optional(),
           demo: z.url().optional(),
-          video: z.url().optional(),
         })
         .default({}),
       // Submitted but not yet accepted: the project page shows a PDF link that
       // can't be clicked, marked "(under review)", until links.paper is set.
       underReview: z.boolean().default(false),
-      // Shown before everything else on the home page, whatever its date.
+      // Shown first under Blogs, whatever its date (Publications sorts by year only).
       pinned: z.boolean().default(false),
       // Kept off the live site (still shown in `npm run dev`). See src/lib/content.ts.
       hidden: z.boolean().default(false),
